@@ -9,12 +9,40 @@ import { exec } from "child_process";
 import { promisify } from "util";
 import os from "os";
 import fs from "fs/promises";
+import { readFileSync } from "fs";
 
 const platform = os.platform();
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const ai = new GoogleGenAI({ apiKey: "AIzaSyCxpCwRGkabQccD4HQvbvoiUsMnd5TTeFc" });
+function loadEnv(startDir) {
+  let currentDir = startDir;
+
+  while (true) {
+    try {
+      const env = readFileSync(path.join(currentDir, ".env"), "utf-8");
+      for (const line of env.split(/\r?\n/)) {
+        const match = line.match(/^\s*([\w.-]+)\s*=\s*(.*)?\s*$/);
+        if (!match || match[1].startsWith("#")) continue;
+        const value = (match[2] || "").replace(/^['"]|['"]$/g, "");
+        process.env[match[1]] ??= value;
+      }
+      return;
+    } catch (error) {
+      const parentDir = path.dirname(currentDir);
+      if (parentDir === currentDir) return;
+      currentDir = parentDir;
+    }
+  }
+}
+
+loadEnv(__dirname);
+
+if (!process.env.GEMINI_API_KEY) {
+  throw new Error("GEMINI_API_KEY is missing. Add it to your .env file.");
+}
+
+const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 const asyncExecute = promisify(exec);
 const history = [];
 
