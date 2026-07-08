@@ -1,0 +1,25 @@
+{
+  "name": "website_generator_main",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "@google/genai": "^1.15.0",
+    "body-parser": "^2.2.0",
+    "child_process": "^1.0.2",
+    "express": "^5.1.0",
+    "fs": "^0.0.1-security",
+    "os": "^0.1.2",
+    "path": "^0.12.7",
+    "promises": "^0.2.5",
+    "readline-sync": "^1.4.10",
+    "url": "^0.11.4",
+    "util": "^0.12.5"
+  }
+}
